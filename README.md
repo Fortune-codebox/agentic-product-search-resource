@@ -127,8 +127,9 @@ src/
 ├── models/         # User, Store, Product, index.js
 ├── migrations/     # 001-create-stores.js, 002-create-products.js
 ├── seeders/        # demo stores + products
-├── services/       # groqSearch.service.js
-├── routes/         # search.routes.js
+├── services/       # groqSearchService.js, emailService.js
+├── controllers/    # authController.js, externalApiController.js, searchController.js
+├── routes/         # searchRoutes.js, externalApiRoutes.js, authRoutes.js
 ├── scripts/        # db.js (migrate/seed CLI)
 └── app.js          # Express entry
 ```
