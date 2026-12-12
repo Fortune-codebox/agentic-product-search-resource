@@ -1,12 +1,14 @@
 import { Umzug, SequelizeStorage } from "umzug";
-import { sequelize } from "./database.js";
+import sequelize from "./database.js";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
+
+const toGlob = (p) => path.resolve(p).replace(/\\/g, "/");
 
 const makeRunner = (globPath, tableName) =>
   new Umzug({
     migrations: {
-      glob: path.resolve(globPath),
+      glob: toGlob(globPath),
       resolve: ({ name, path: filePath, context }) => {
         const importFile = async () => {
           const mod = await import(pathToFileURL(filePath).href);
