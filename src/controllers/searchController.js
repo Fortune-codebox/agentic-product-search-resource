@@ -36,7 +36,7 @@ export const searchController = async (req, res, next) => {
 
     const where = buildWhereClause(filters);
 
-    //Query your MySQL database
+    //Query MySQL database
     const products = await Product.findAll({
       where,
       include: [{ model: Store, as: 'store' }],
